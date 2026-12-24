@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnlyFullMoon 公式ユーザーマニュアル — iPhone満月専用カメラ</title>
+  <style>
+    :root {
+      --bg-void: #05070d;
+      --bg-surface: #0d111b;
+      --bg-card: #131927;
+      --bg-card-hover: #192133;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(245, 214, 143, 0.36);
+      --moon-gold: #f5d68f;
+      --moon-gold-strong: #ffdf96;
+      --moon-silver: #cfd9e8;
+      --text-primary: #f2f4f8;
+      --text-secondary: #a7b2c6;
+      --text-muted: #707c92;
+      --status-optimal: #70e6a3;
+      --status-warn: #ffc252;
+      --status-danger: #ff5c4d;
+      --status-cool: #8cc7ff;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --sidebar-width: 272px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 82% 8%, rgba(245, 214, 143, 0.09), transparent 38%),
+        radial-gradient(circle at 12% 25%, rgba(120, 160, 235, 0.06), transparent 42%),
+        var(--bg-void);
+      min-height: 100vh;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 28px 20px 32px;
+      border-right: 1px solid var(--border-subtle);
+      background: rgba(7, 10, 18, 0.85);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 38% 36%, #fff9ea 0%, #ebdcb8 55%, #b8aa8d 100%);
+      box-shadow: 0 0 18px rgba(245, 214, 143, 0.35);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 38% 42%, rgba(60, 55, 48, 0.25) 0%, transparent 32%),
+        radial-gradient(circle at 64% 48%, rgba(60, 55, 48, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 54% 72%, rgba(255, 255, 255, 0.45) 0%, transparent 16%);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--moon-gold);
+      font-family: var(--font-mono);
+    }
+
+    .nav-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin: 18px 0 8px 10px;
+    }
+
+    .toc {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+      border-left: 2px solid transparent;
+    }
+
+    .toc a:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+    }
+
+    .toc a.active {
+      background: rgba(245, 214, 143, 0.12);
+      color: var(--moon-gold-strong);
+      border-left-color: var(--moon-gold);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 20px;
+    }
+
+    .toc a.active .toc-num {
+      color: var(--moon-gold);
+    }
+
+    .sidebar-actions {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gold);
+      background: rgba(245, 214, 143, 0.08);
+      color: var(--moon-gold);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(245, 214, 143, 0.18);
+    }
+
+    /* Main Content */
+    .main {
+      padding: 40px 52px 96px;
+      max-width: 980px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 36px 36px 32px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 86% 26%, rgba(245, 214, 143, 0.18), transparent 44%),
+        linear-gradient(145deg, #111624 0%, #0a0d16 100%);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 44px;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 214, 143, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--moon-gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      line-height: 1.28;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 span {
+      color: var(--moon-gold);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 660px;
+      margin-bottom: 22px;
+    }
+
+    .hero-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .spec-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--moon-silver);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 58px;
+      scroll-margin-top: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--moon-gold);
+      background: rgba(245, 214, 143, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--moon-gold-strong);
+      margin: 24px 0 10px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      font-size: 14.5px;
+    }
+
+    strong {
+      color: var(--text-primary);
+      font-weight: 650;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--moon-gold-strong);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card.highlight {
+      border-color: var(--border-gold);
+      background: linear-gradient(160deg, rgba(245, 214, 143, 0.07), var(--bg-card));
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      margin-bottom: 0;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--moon-gold);
+      color: #090b10;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--moon-gold);
+      background: rgba(245, 214, 143, 0.07);
+      margin: 18px 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .callout.tip {
+      border-left-color: var(--status-optimal);
+      background: rgba(112, 230, 163, 0.07);
+    }
+
+    .callout.warn {
+      border-left-color: var(--status-warn);
+      background: rgba(255, 194, 82, 0.08);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--bg-card);
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--moon-gold);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--moon-silver);
+      white-space: nowrap;
+    }
+
+    /* Status Dots */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-danger { background: var(--status-danger); box-shadow: 0 0 8px var(--status-danger); }
+    .dot-warn { background: var(--status-warn); box-shadow: 0 0 8px var(--status-warn); }
+    .dot-optimal { background: var(--status-optimal); box-shadow: 0 0 8px var(--status-optimal); }
+    .dot-cool { background: var(--status-cool); box-shadow: 0 0 8px var(--status-cool); }
+
+    /* Interactive UI Map */
+    .ui-diagram-wrap {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      align-items: start;
+      margin: 20px 0;
+    }
+
+    .phone-frame {
+      background: #020306;
+      border: 2px solid #2a3142;
+      border-radius: 36px;
+      padding: 14px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .phone-screen {
+      border-radius: 24px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, rgba(245, 214, 143, 0.11), #04060c 58%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hotspot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hotspot-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .hotspot-item:hover,
+    .hotspot-item.active {
+      border-color: var(--moon-gold);
+      background: rgba(245, 214, 143, 0.09);
+    }
+
+    .hotspot-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(245, 214, 143, 0.18);
+      border: 1px solid var(--moon-gold);
+      color: var(--moon-gold);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hotspot-item.active .hotspot-num {
+      background: var(--moon-gold);
+      color: #090b10;
+    }
+
+    .hotspot-body h4 {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .hotspot-body p {
+      font-size: 12.5px;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Interactive Recommender */
+    .advisor-box {
+      background: linear-gradient(160deg, #141b2b, #0e1320);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin: 20px 0;
+    }
+
+    .advisor-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
+    }
+
+    .advisor-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--moon-gold);
+      margin-bottom: 6px;
+    }
+
+    .advisor-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #080b12;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: var(--font-sans);
+    }
+
+    .advisor-result {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .advisor-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .advisor-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(245, 214, 143, 0.16);
+      border: 1px solid var(--border-gold);
+      color: var(--moon-gold-strong);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0 18px;
+      transition: border-color 0.2s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-gold);
+    }
+
+    details.faq-item summary {
+      padding: 16px 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--moon-gold);
+      transition: transform 0.2s ease;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    /* Lists */
+    ul.styled-list, ol.styled-list {
+      padding-left: 20px;
+      margin: 10px 0 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    ul.styled-list li, ol.styled-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Mobile Header */
+    .mobile-nav {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 16px;
+      background: rgba(7, 10, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      white-space: nowrap;
+      gap: 8px;
+    }
+
+    .mobile-nav a {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .mobile-nav a:hover {
+      background: rgba(245, 214, 143, 0.16);
+      color: var(--moon-gold);
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-nav {
+        display: block;
+      }
+      .main {
+        padding: 24px 18px 64px;
+      }
+      .ui-diagram-wrap,
+      .grid-2,
+      .grid-3,
+      .advisor-controls {
+        grid-template-columns: 1fr;
+      }
+      .phone-frame {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
+
+    /* Print / PDF Styling */
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      .sidebar, .mobile-nav, .advisor-box, .sidebar-actions {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+      }
+      .main {
+        padding: 0;
+        max-width: 100%;
+      }
+      .hero, .card, table, details.faq-item, .callout {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 1px solid #cccccc !important;
+        break-inside: avoid;
+      }
+      p, td, li, .faq-answer {
+        color: #222222 !important;
+      }
+      h1, h2, h3, strong, th, .section-num {
+        color: #000000 !important;
+      }
+      details.faq-item {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- モバイル向け横スクロールナビ -->
+  <nav class="mobile-nav" aria-label="セクション移動">
+    <a href="#why">特徴</a>
+    <a href="#quickstart">3ステップ撮影</a>
+    <a href="#interface">画面構成</a>
+    <a href="#presets">プリセット</a>
+    <a href="#controls">精密操作</a>
+    <a href="#capture">シャッター＆画質</a>
+    <a href="#review">仕上げ＆保存</a>
+    <a href="#almanac">アルマナック</a>
+    <a href="#tips">撮影のコツ</a>
+    <a href="#faq">FAQ</a>
+    <a href="#install">実機導入</a>
+  </nav>
+
+  <div class="layout">
+    <!-- 左サイドバー目次 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">OnlyFullMoon</div>
+          <div class="brand-sub">USER MANUAL v1.0</div>
+        </div>
+      </div>
+
+      <div class="nav-group-label">はじめに</div>
+      <ul class="toc">
+        <li><a href="#why"><span class="toc-num">01</span>満月専用アプリである理由</a></li>
+        <li><a href="#quickstart"><span class="toc-num">02</span>3ステップ・クイックスタート</a></li>
+        <li><a href="#interface"><span class="toc-num">03</span>画面構成とアイコン解説</a></li>
+      </ul>
+
+      <div class="nav-group-label">撮影を極める</div>
+      <ul class="toc">
+        <li><a href="#presets"><span class="toc-num">04</span>満月シーンプリセット & 診断</a></li>
+        <li><a href="#controls"><span class="toc-num">05</span>露出・ピント・色温度の精密操作</a></li>
+        <li><a href="#capture"><span class="toc-num">06</span>ブレ防止シャッターと保存形式</a></li>
+      </ul>
+
+      <div class="nav-group-label">仕上げと天文機能</div>
+      <ul class="toc">
+        <li><a href="#review"><span class="toc-num">07</span>撮影後レビュー＆満月仕上げ</a></li>
+        <li><a href="#almanac"><span class="toc-num">08</span>満月アルマナック＆方角ガイド</a></li>
+        <li><a href="#tips"><span class="toc-num">09</span>クレーターを極める実践テク</a></li>
+      </ul>
+
+      <div class="nav-group-label">サポート</div>
+      <ul class="toc">
+        <li><a href="#faq"><span class="toc-num">10</span>トラブルシューティング / FAQ</a></li>
+        <li><a href="#install"><span class="toc-num">11</span>Xcode実機ビルド＆権限設定</a></li>
+      </ul>
+
+      <div class="sidebar-actions">
+        <button class="btn-outline" onclick="window.print()">印刷 / PDFとして保存</button>
+      </div>
+    </aside>
+
+    <!-- メインマニュアル本文 -->
+    <main class="main">
+      <!-- Hero -->
+      <header class="hero">
+        <div class="hero-badge">OFFICIAL USER GUIDE • iOS 17.0+</div>
+        <h1>iPhoneで<span>満月</span>を美しく撮るための<br />完全ユーザーマニュアル</h1>
+        <p>
+          <strong>OnlyFullMoon</strong> は、夜の空に浮かぶ満月を「真っ白な光の玉」にせず、月の海やクレーターの陰影まで繊細に写し撮ることだけに特化した iPhone 専用カメラアプリです。基本操作からプロの撮影テクニックまで、このマニュアルですべて解説します。
+        </p>
+        <div class="hero-specs">
+          <span class="spec-chip">物理望遠レンズ優先</span>
+          <span class="spec-chip">月面オート測光</span>
+          <span class="spec-chip">∞ピント固定＋拡大ルーペ</span>
+          <span class="spec-chip">静止自動シャッター</span>
+          <span class="spec-chip">HEIF / ProRAW / 3枚ブラケット</span>
+        </div>
+      </header>
+
+      <!-- 01. 満月専用アプリである理由 -->
+      <section id="why">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2>なぜ普通のカメラでは満月が撮れないのか？</h2>
+        </div>
+        <p>
+          満月は夜空に浮かんでいますが、<strong>太陽光を直接反射しているため「昼間の晴天の風景」とほぼ同じ明るさ</strong>を持っています。標準カメラで失敗する4つの原因を、OnlyFullMoon は専用制御で根本から解決します。
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">1. 真っ白に飛ぶ（露出オーバー）</div>
+            <p>
+              標準カメラは画面の大部分を占める黒い夜空に露出を合わせるため、満月が極端に白飛びします。OnlyFullMoon は起動時から <code>ISO 50</code>・<code>1/1500s</code> 付近の満月専用露出で起動し、リアルタイム月面測光で白飛びを防ぎます。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">2. 勝手に広角レンズへ切り替わる</div>
+            <p>
+              標準カメラは暗所だと望遠倍率を選んでも内部的に広角レンズのデジタルズームへ逃げることがあります。OnlyFullMoon は iPhone の<strong>物理望遠レンズを直接指定して維持</strong>し、光学解像力を最大限に活かします。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">3. ピントが迷う（AFハンチング）</div>
+            <p>
+              暗い空の小さな点に対してオートフォーカスは前後に迷い続けます。OnlyFullMoon は<strong>無限遠（∞ = 1.00）ロック</strong>を標準装備し、拡大ルーペを見ながら <code>0.850〜1.000</code> の微細なピント追い込みが可能です。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">4. シャッターを押す瞬間の手ブレ</div>
+            <p>
+              高倍率の望遠撮影では、画面をタップしたわずかな振動でもクレーターがぼやけます。<strong>3秒・5秒タイマー</strong>に加え、ジャイロセンサーが完全静止を検知して撮る<strong>「静止自動シャッター」</strong>でブレを根絶します。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. クイックスタート -->
+      <section id="quickstart">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2>3ステップ・クイックスタート</h2>
+        </div>
+        <p>初めて満月を撮る夜は、以下の3ステップだけでクレーターまで鮮明な1枚が撮影できます。</p>
+
+        <div class="grid-3">
+          <div class="card highlight">
+            <div class="card-title"><span class="step-badge">1</span>満月を中央に捉える</div>
+            <p>
+              アプリを開くと自動的に<strong>物理望遠レンズ</strong>と<strong>満月くっきり</strong>モードが選ばれています。画面中央の円形レティクルに満月を入れ、ピンチ操作または下部「ズーム」で <code>2x〜5x</code> 程度に拡大します。
+            </p>
+          </div>
+          <div class="card highlight">
+            <div class="card-title"><span class="step-badge">2</span>「月面測光」で白飛びを消す</div>
+            <p>
+              左上の露出インジケーターが赤（白飛び注意）の場合は、右下の <strong>「月面測光」ボタン</strong> を1回タップします。緑色の <strong>「満月最適」</strong> になり、拡大ルーペで月の模様がくっきり見えるのを確認します。
+            </p>
+          </div>
+          <div class="card highlight">
+            <div class="card-title"><span class="step-badge">3</span>ブレずに撮って仕上げる</div>
+            <p>
+              右下のシャッターモードが <strong>3秒</strong>（または手持ちなら <strong>静止自動</strong>）になっていることを確認し、シャッターボタンを押します。撮影直後に開くレビュー画面で拡大確認し、右上「写真に保存」で完了です。
+            </p>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <span class="callout-title">起動時チュートリアルと撮影前のワンポイント</span>
+          アプリを起動するたびに、満月撮影の要点を4ステップで確認できる<strong>起動時チュートリアル</strong>が表示されます。すでに操作に慣れている場合や途中で撮影へ移りたい場合は、<strong>右上のバツボタン（×）</strong>をタップすればいつでもキャンセルして撮影画面へ入れます。<br />
+          また、アプリ起動中は三脚に据えたまま待機しても画面が自動消灯しないようスリープ防止が有効になっています。
+        </div>
+      </section>
+
+      <!-- 03. 画面構成とアイコン解説 -->
+      <section id="interface">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2>画面構成と各パーツの役割</h2>
+        </div>
+        <p>右側の番号リスト（または左図の番号）をクリックすると、対応するUIエリアがハイライトされます。</p>
+
+        <div class="ui-diagram-wrap">
+          <!-- インタラクティブSVG画面図解 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <svg viewBox="0 0 280 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OnlyFullMoon メイン撮影画面の構成図">
+                <!-- Background -->
+                <rect width="280" height="560" fill="#04060c" />
+                <circle cx="140" cy="245" r="78" fill="url(#moonHaloSvg)" />
+                <defs>
+                  <radialGradient id="moonHaloSvg" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f5d68f" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#f5d68f" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="moonBodySvg" cx="42%" cy="40%" r="55%">
+                    <stop offset="0%" stop-color="#faf3de" />
+                    <stop offset="70%" stop-color="#dfd4b7" />
+                    <stop offset="100%" stop-color="#afa48c" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Top HUD -->
+                <g id="svg-zone-1" class="svg-zone" style="cursor:pointer">
+                  <rect x="10" y="18" width="90" height="28" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f5d68f" stroke-opacity="0.45" />
+                  <circle cx="24" cy="32" r="7" fill="#f5eed6" />
+                  <text x="36" y="30" fill="#ffffff" font-size="8" font-weight="700">満月（望）</text>
+                  <text x="36" y="40" fill="#f5d68f" font-size="7" font-family="monospace">輝面 99.6%</text>
+                </g>
+
+                <g id="svg-zone-2" class="svg-zone" style="cursor:pointer">
+                  <rect x="132" y="20" width="34" height="24" rx="12" fill="#f5d68f" />
+                  <text x="149" y="35" text-anchor="middle" fill="#090b10" font-size="8.5" font-weight="700">望遠</text>
+                  <rect x="170" y="20" width="42" height="24" rx="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" />
+                  <text x="191" y="35" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">HEIF</text>
+                  <circle cx="228" cy="32" r="12" fill="#f5d68f" />
+                  <text x="228" y="35" text-anchor="middle" fill="#090b10" font-size="9" font-weight="700">🔍</text>
+                  <circle cx="256" cy="32" r="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" />
+                  <text x="256" y="35" text-anchor="middle" fill="#ffffff" font-size="9">🧭</text>
+                </g>
+
+                <!-- Left Status Pills -->
+                <g id="svg-zone-3" class="svg-zone" style="cursor:pointer">
+                  <rect x="14" y="68" width="96" height="22" rx="11" fill="rgba(0,0,0,0.7)" stroke="#70e6a3" stroke-opacity="0.5" />
+                  <circle cx="25" cy="79" r="3.5" fill="#70e6a3" />
+                  <text x="34" y="82" fill="#ffffff" font-size="8.5" font-family="monospace">満月最適 84%</text>
+                  <rect x="14" y="96" width="96" height="20" rx="10" fill="rgba(0,0,0,0.7)" stroke="rgba(255,255,255,0.18)" />
+                  <text x="24" y="109" fill="#70e6a3" font-size="8">✓ 三脚安定</text>
+                  <rect x="74" y="104" width="28" height="4" rx="2" fill="#70e6a3" />
+                </g>
+
+                <!-- Right Loupe -->
+                <g id="svg-zone-4" class="svg-zone" style="cursor:pointer">
+                  <circle cx="222" cy="112" r="38" fill="#050812" stroke="#f5d68f" stroke-width="1.5" />
+                  <circle cx="222" cy="112" r="22" fill="url(#moonBodySvg)" />
+                  <circle cx="222" cy="112" r="10" fill="none" stroke="#f5d68f" stroke-opacity="0.7" />
+                  <rect x="184" y="156" width="76" height="15" rx="7.5" fill="rgba(0,0,0,0.75)" />
+                  <text x="222" y="166" text-anchor="middle" fill="#f5d68f" font-size="7.5" font-family="monospace">拡大確認 • ∞固定</text>
+                </g>
+
+                <!-- Center Moon & Reticle -->
+                <g id="svg-zone-5" class="svg-zone" style="cursor:pointer">
+                  <circle cx="140" cy="245" r="46" fill="url(#moonBodySvg)" />
+                  <ellipse cx="128" cy="238" rx="16" ry="12" fill="rgba(60,55,48,0.22)" />
+                  <ellipse cx="152" cy="248" rx="14" ry="11" fill="rgba(60,55,48,0.20)" />
+                  <circle cx="140" cy="245" r="56" fill="none" stroke="#f5d68f" stroke-opacity="0.45" stroke-dasharray="4 4" />
+                  <circle cx="140" cy="245" r="32" fill="none" stroke="#f5d68f" stroke-opacity="0.85" />
+                  <line x1="88" y1="245" x2="100" y2="245" stroke="#f5d68f" stroke-width="1.4" />
+                  <line x1="180" y1="245" x2="192" y2="245" stroke="#f5d68f" stroke-width="1.4" />
+                </g>
+
+                <!-- Presets & Auto Metering -->
+                <g id="svg-zone-6" class="svg-zone" style="cursor:pointer">
+                  <rect x="12" y="365" width="72" height="22" rx="11" fill="#f5d68f" />
+                  <text x="48" y="379" text-anchor="middle" fill="#090b10" font-size="8.5" font-weight="700">満月くっきり</text>
+                  <rect x="89" y="365" width="54" height="22" rx="11" fill="rgba(255,255,255,0.12)" />
+                  <text x="116" y="379" text-anchor="middle" fill="#d8deea" font-size="8">薄雲ごし</text>
+                  <rect x="148" y="365" width="52" height="22" rx="11" fill="rgba(255,255,255,0.12)" />
+                  <text x="174" y="379" text-anchor="middle" fill="#d8deea" font-size="8">皆既・赤月</text>
+                  <rect x="206" y="365" width="62" height="22" rx="11" fill="#0c1018" stroke="#f5d68f" />
+                  <text x="237" y="379" text-anchor="middle" fill="#f5d68f" font-size="8" font-weight="700">✨月面測光</text>
+                </g>
+
+                <!-- Parameter Tabs & Slider -->
+                <g id="svg-zone-7" class="svg-zone" style="cursor:pointer">
+                  <rect x="12" y="396" width="40" height="32" rx="7" fill="rgba(255,255,255,0.14)" stroke="#f5d68f" />
+                  <text x="32" y="408" text-anchor="middle" fill="#f5d68f" font-size="7.5">露出</text>
+                  <text x="32" y="421" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">+0.0</text>
+                  <rect x="56" y="396" width="40" height="32" rx="7" fill="rgba(255,255,255,0.06)" />
+                  <text x="76" y="408" text-anchor="middle" fill="#9aa5b9" font-size="7.5">SS</text>
+                  <text x="76" y="421" text-anchor="middle" fill="#ffffff" font-size="7.5" font-family="monospace">1/1500</text>
+                  <rect x="100" y="396" width="40" height="32" rx="7" fill="rgba(255,255,255,0.06)" />
+                  <text x="120" y="408" text-anchor="middle" fill="#9aa5b9" font-size="7.5">ISO</text>
+                  <text x="120" y="421" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">50</text>
+                  <rect x="144" y="396" width="40" height="32" rx="7" fill="rgba(255,255,255,0.06)" />
+                  <text x="164" y="408" text-anchor="middle" fill="#9aa5b9" font-size="7">∞ピント</text>
+                  <text x="164" y="421" text-anchor="middle" fill="#ffffff" font-size="8.5" font-family="monospace">∞</text>
+                  <rect x="188" y="396" width="40" height="32" rx="7" fill="rgba(255,255,255,0.06)" />
+                  <text x="208" y="408" text-anchor="middle" fill="#9aa5b9" font-size="7">色温度</text>
+                  <text x="208" y="421" text-anchor="middle" fill="#ffffff" font-size="7.5" font-family="monospace">4600K</text>
+                  <rect x="232" y="396" width="36" height="32" rx="7" fill="rgba(255,255,255,0.06)" />
+                  <text x="250" y="408" text-anchor="middle" fill="#9aa5b9" font-size="7">ズーム</text>
+                  <text x="250" y="421" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">2.5x</text>
+
+                  <!-- Slider -->
+                  <rect x="18" y="454" width="244" height="4" rx="2" fill="rgba(255,255,255,0.22)" />
+                  <rect x="18" y="454" width="122" height="4" rx="2" fill="#f5d68f" />
+                  <circle cx="140" cy="456" r="10" fill="#ffffff" />
+                </g>
+
+                <!-- Shutter Bar -->
+                <g id="svg-zone-8" class="svg-zone" style="cursor:pointer">
+                  <rect x="18" y="492" width="38" height="38" rx="9" fill="rgba(255,255,255,0.09)" stroke="#f5d68f" stroke-opacity="0.4" />
+                  <circle cx="140" cy="511" r="28" fill="none" stroke="#f5d68f" stroke-width="3" />
+                  <circle cx="140" cy="511" r="22" fill="#ffffff" />
+                  <text x="140" y="514" text-anchor="middle" fill="#111111" font-size="9.5" font-weight="700" font-family="monospace">3s</text>
+                  <rect x="220" y="492" width="42" height="38" rx="9" fill="rgba(255,255,255,0.09)" />
+                  <text x="241" y="515" text-anchor="middle" fill="#f5d68f" font-size="8.5" font-weight="700">3秒</text>
+                </g>
+
+                <!-- Number Callout Badges -->
+                <g font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">
+                  <circle cx="105" cy="18" r="8.5" fill="#f5d68f" /><text x="105" y="21" fill="#090b10">1</text>
+                  <circle cx="128" cy="18" r="8.5" fill="#f5d68f" /><text x="128" y="21" fill="#090b10">2</text>
+                  <circle cx="114" cy="79" r="8.5" fill="#f5d68f" /><text x="114" y="82" fill="#090b10">3</text>
+                  <circle cx="182" cy="82" r="8.5" fill="#f5d68f" /><text x="182" y="85" fill="#090b10">4</text>
+                  <circle cx="200" cy="245" r="8.5" fill="#f5d68f" /><text x="200" y="248" fill="#090b10">5</text>
+                  <circle cx="268" cy="355" r="8.5" fill="#f5d68f" /><text x="268" y="358" fill="#090b10">6</text>
+                  <circle cx="268" cy="436" r="8.5" fill="#f5d68f" /><text x="268" y="439" fill="#090b10">7</text>
+                  <circle cx="176" cy="511" r="8.5" fill="#f5d68f" /><text x="176" y="514" fill="#090b10">8</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- ホットスポット解説リスト -->
+          <div class="hotspot-list">
+            <div class="hotspot-item active" data-zone="1">
+              <span class="hotspot-num">1</span>
+              <div class="hotspot-body">
+                <h4>月齢・満月アルマナックバッジ</h4>
+                <p>現在の月相グラフィック・日本語の月齢呼称・輝面率（％）を表示します。タップすると<strong>満月アルマナック</strong>（次の満月カウントダウン・年間カレンダー・撮影のコツ）が開きます。</p>
+              </div>
+            </div>
+            <div class="hotspot-item" data-zone="2">
+              <span class="hotspot-num">2</span>
+              <div class="hotspot-body">
+                <h4>上部クイック切替ツールバー</h4>
+                <p>左から <strong>レンズ切替（望遠 / 広角）</strong>・<strong>保存形式（HEIF / RAW / 3枚ブラケット）</strong>・<strong>拡大ルーペ ON/OFF</strong>・<strong>月の方角コンパスガイド ON/OFF</strong> をワンタップで切り替えます。</p>
+              </div>
+            </div>
+            <div class="hotspot-item" data-zone="3">
+              <span class="hotspot-num">3</span>
+              <div class="hotspot-body">
+                <h4>月面露出インジケーター & 安定度ゲージ</h4>
+                <p>上段は月のピーク輝度から白飛び状態を色付きで警告します。下段はジャイロセンサーによる端末の静止度（<code>三脚安定</code> / <code>静止OK</code> / <code>手ブレ注意</code>）をリアルタイム表示します。</p>
+              </div>
+            </div>
+            <div class="hotspot-item" data-zone="4">
+              <span class="hotspot-num">4</span>
+              <div class="hotspot-body">
+                <h4>リアルタイム拡大フォーカスルーペ</h4>
+                <p>画面中央の月をリアルタイム拡大表示します。クレーターの輪郭が最もシャープか、ハイライトが白飛びしていないかを撮影前に確認できます。白飛び中は枠が赤く警告表示されます。</p>
+              </div>
+            </div>
+            <div class="hotspot-item" data-zone="5">
+              <span class="hotspot-num">5</span>
+              <div class="hotspot-body">
+                <h4>センターレティクル & 水平器</h4>
+                <p>満月を中央に収めるための同心円ターゲットと、左右の水平ラインです。端末が水平（傾き ±2° 以内）になると水平ラインがゴールドに点灯します。</p>
+              </div>
+            </div>
+            <div class="hotspot-item" data-zone="6">
+              <span class="hotspot-num">6</span>
+              <div class="hotspot-body">
+                <h4>満月プリセット &「月面測光」ボタン</h4>
+                <p>5種類の満月シーンプリセットを横スクロールで選択できます。右端の<strong>「月面測光」</strong>はタップで白飛びを即座に解消、<strong>長押し（約0.5秒）で連続自動追従</strong>をON/OFFします。</p>
+              </div>
+            </div>
+            <div class="hotspot-item" data-zone="7">
+              <span class="hotspot-num">7</span>
+              <div class="hotspot-body">
+                <h4>精密パラメータタブ & スライダー</h4>
+                <p><code>露出</code>・<code>SS</code>・<code>ISO</code>・<code>∞ピント</code>・<code>色温度</code>・<code>ズーム</code> の6項目を切り替えてスライダーで微調整します。選択中の値がモノスペース数値で常時確認できます。</p>
+              </div>
+            </div>
+            <div class="hotspot-item" data-zone="8">
+              <span class="hotspot-num">8</span>
+              <div class="hotspot-body">
+                <h4>安定度リング付きシャッターバー</h4>
+                <p>左は直近撮影のレビュー画面ショートカット、中央は外周リングが安定度と連動するシャッターボタン、右はブレ防止シャッターモード（即時 / 3秒 / 5秒 / 静止自動）の切替です。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. 満月シーンプリセット & おすすめ診断 -->
+      <section id="presets">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2>満月シーンプリセット一覧 & 撮影設定アドバイザー</h2>
+        </div>
+        <p>
+          満月の明るさは「空の透明度」「月の高度」「月食の有無」で大きく変わります。まずは空の状況に最も近いプリセットを選び、そこから微調整するのが最短ルートです。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>プリセット名</th>
+                <th>推奨 ISO</th>
+                <th>推奨 SS</th>
+                <th>色温度</th>
+                <th>適したシチュエーションと狙い</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>満月くっきり</strong></td>
+                <td class="mono">ISO 50</td>
+                <td class="mono">1/1500s</td>
+                <td class="mono">4600K</td>
+                <td>晴天・高い空の満月。最低クラスのISOと高速シャッターでノイズと白飛びを極限まで抑え、クレーターをくっきり描写します。</td>
+              </tr>
+              <tr>
+                <td><strong>薄雲ごし</strong></td>
+                <td class="mono">ISO 100</td>
+                <td class="mono">1/400s</td>
+                <td class="mono">4800K</td>
+                <td>薄い雲や霞がかかり光量が落ちた夜。月面の模様を残しつつ、雲に広がる柔らかな光環（ハロー）も自然に写します。</td>
+              </tr>
+              <tr>
+                <td><strong>皆既・赤月</strong></td>
+                <td class="mono">ISO 800</td>
+                <td class="mono">1/15s</td>
+                <td class="mono">5200K</td>
+                <td>皆既月食（ブラッドムーン）など極端に暗い赤い月向け。高感度・低速シャッターのため<strong>三脚固定＋3秒タイマー</strong>を強く推奨します。</td>
+              </tr>
+              <tr>
+                <td><strong>月の出</strong></td>
+                <td class="mono">ISO 100</td>
+                <td class="mono">1/250s</td>
+                <td class="mono">5400K</td>
+                <td>地平線から昇ったばかりの大きく黄金色の月。厚い大気で減光された明るさに合わせ、温かみのある黄金トーンを引き出します。</td>
+              </tr>
+              <tr>
+                <td><strong>マニュアル</strong></td>
+                <td class="mono">任意</td>
+                <td class="mono">任意</td>
+                <td class="mono">任意</td>
+                <td>露出・SS・ISO を手動操作すると自動で移行します。好みの露出を完全にロックしたいときに使います。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- インタラクティブ撮影設定アドバイザー -->
+        <div class="advisor-box">
+          <div class="card-title" style="color: var(--moon-gold); margin-bottom: 4px;">今夜の状況別・おすすめ設定アドバイザー</div>
+          <p style="margin-bottom: 0; font-size: 13px;">空のコンディションと撮影スタイルを選ぶと、OnlyFullMoon の最適設定を案内します。</p>
+          <div class="advisor-controls">
+            <div class="advisor-field">
+              <label for="adv-sky">1. 空の状態・月の見え方</label>
+              <select id="adv-sky">
+                <option value="clear">快晴・空の高い満月</option>
+                <option value="haze">薄雲がかかっている・霞んでいる</option>
+                <option value="horizon">地平線近く（月の出・月の入り）</option>
+                <option value="eclipse">皆既月食（赤銅色のブラッドムーン）</option>
+              </select>
+            </div>
+            <div class="advisor-field">
+              <label for="adv-mount">2. iPhone の固定方法</label>
+              <select id="adv-mount">
+                <option value="handheld">手持ち（三脚なし）</option>
+                <option value="resting">手すり・壁・机に肘や本体を固定</option>
+                <option value="tripod">三脚＋スマホホルダーで完全固定</option>
+              </select>
+            </div>
+            <div class="advisor-field">
+              <label for="adv-goal">3. 優先したい仕上がり</label>
+              <select id="adv-goal">
+                <option value="easy">失敗なく確実にベストの1枚</option>
+                <option value="quality">あとから本格レタッチ・最高画質</option>
+                <option value="quick">SNS用に軽快にすぐ保存</option>
+              </select>
+            </div>
+          </div>
+          <div class="advisor-result" id="advisor-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 05. 精密操作ガイド -->
+      <section id="controls">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2>露出・ピント・色温度の精密操作ガイド</h2>
+        </div>
+
+        <h3>月面露出インジケーターの読み方</h3>
+        <p>画面左上のインジケーターは、リアルタイム映像から月面の95パーセンタイル輝度と白飛び率を算出して4段階で表示します。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ステータス表示</th>
+                <th>状態の意味</th>
+                <th>おすすめの対処</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="status-pill"><span class="dot dot-danger"></span>白飛び注意</span></td>
+                <td>月面のピーク輝度が 98.5% 以上、または白飛びピクセルが 6% 超。クレーターの階調が失われています。</td>
+                <td><strong>「月面測光」</strong>をタップするか、<code>露出</code>スライダーを左（マイナス方向）へ動かしてください。</td>
+              </tr>
+              <tr>
+                <td><span class="status-pill"><span class="dot dot-warn"></span>やや明るい</span></td>
+                <td>ピーク輝度 91%〜98%。明るい高地部分が飛びかけています。</td>
+                <td><code>露出</code>を <code>-0.3〜-0.7 EV</code> ほど下げると立体感が増します。</td>
+              </tr>
+              <tr>
+                <td><span class="status-pill"><span class="dot dot-optimal"></span>満月最適</span></td>
+                <td>ピーク輝度 62%〜91%・白飛びほぼゼロ。<strong>クレーター描写のスイートスポット</strong>です。</td>
+                <td>そのままピントと安定度を確認して撮影してください。</td>
+              </tr>
+              <tr>
+                <td><span class="status-pill"><span class="dot dot-cool"></span>やや暗い</span></td>
+                <td>ピーク輝度 62% 未満。雲の厚み等で光量が不足しています。</td>
+                <td><code>露出</code>を右（プラス）へ上げるか、<strong>「月面測光」</strong>をタップしてください。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6つの精密パラメータ詳細</h3>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">露出（EV -3.0 〜 +3.0）</div>
+            <p>
+              <strong>低ノイズ優先アルゴリズム</strong>で動作します。まずシャッタースピード側で明るさを調整し、デバイスの限界や手ブレ域（<code>1/30s</code> 超）に達したときだけ自動で ISO を動かすため、最小限のノイズで最適な露出を得られます。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">SS（シャッタースピード） & ISO</div>
+            <p>
+              対数スケールスライダーにより <code>1/12000s</code> 付近の超高速シャッターから <code>0.5s</code> まで滑らかに指定できます。クレーターを最もシャープに撮るには <strong>ISO を最低値（50前後）に保ち、SS で明るさを合わせる</strong>のが鉄則です。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">∞ピント（0.850 〜 1.000 + ∞固定）</div>
+            <p>
+              右側の <strong>「∞固定」</strong> で無限遠（<code>1.000</code>）に即ロックします。ただし望遠レンズは外気温や個体差により真の無限遠が <code>0.96〜0.99</code> 付近にズレることがあるため、<strong>拡大ルーペを見ながら 0.002 刻み</strong>で月の縁が最も鋭くなる位置を探せます。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">色温度（3400K 〜 6200K） & ズーム</div>
+            <p>
+              オートWBの暴走を防ぐためケルビン固定式を採用。<code>自然な白 (4600K)</code>・<code>黄金色 (5600K)</code>・<code>蒼銀色 (3900K)</code> の3プリセットと50K刻みスライダーで自在に表現できます。ズームはピンチ操作または <code>1x / 2x / 3x / 5x / 8x</code> クイックボタンに対応。
+            </p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">「月面測光」のタップと長押しの違い</span>
+          <strong>1回タップ：</strong>現在の映像から白飛びを解消する最適露出を1回だけ計算して固定します（撮影直前の追い込みに最適）。<br />
+          <strong>長押し（約0.5秒）：</strong>ボタンが <strong>「追従中」</strong> に変わり、薄雲が流れて明るさが変化する夜でも自動的に適正露出を追従し続けます。もう一度長押しすると解除されます。
+        </div>
+      </section>
+
+      <!-- 06. ブレ防止シャッターと保存形式 -->
+      <section id="capture">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2>ブレ防止シャッターモードと保存形式</h2>
+        </div>
+
+        <h3>シャッターモード（右下ボタンで切替）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>モード</th>
+                <th>動作</th>
+                <th>おすすめの場面</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>即時（OFF）</strong></td>
+                <td>ボタンを押した瞬間に撮影します。</td>
+                <td>飛行機が月を横切る瞬間など、コンマ秒のタイミングを逃したくないとき。</td>
+              </tr>
+              <tr>
+                <td><strong>3秒（3s）</strong></td>
+                <td>タップ後3秒カウントダウンしてから撮影します（初期設定）。</td>
+                <td>三脚固定時のタップ振動を完全に鎮めて撮る基本モード。</td>
+              </tr>
+              <tr>
+                <td><strong>5秒（5s）</strong></td>
+                <td>タップ後5秒カウントダウンしてから撮影します。</td>
+                <td>風が少しある夜や、軽量な三脚で振動が収まるまで余裕を持ちたいとき。</td>
+              </tr>
+              <tr>
+                <td><strong>静止自動（AUTO）</strong></td>
+                <td><code>CoreMotion</code> が手ブレの収まり（約0.45秒以上の連続静止）を検知した瞬間に自動撮影します（最大12秒待機）。</td>
+                <td><strong>手持ち撮影の切り札。</strong>シャッターを押したあと息を止めて構えるだけで、一番ブレが少ない瞬間を自動撮影します。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 13px;">※ カウントダウン中または静止待機中にシャッターボタン（赤い停止マーク）をもう一度押すと、いつでも撮影をキャンセルできます。</p>
+
+        <h3>撮影フォーマット（上部バーで切替）</h3>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">HEIF（標準）</div>
+            <p>高画質かつファイルサイズが軽い標準形式。レスポンスが速く、そのままSNS共有や気軽な撮影に最適です。</p>
+          </div>
+          <div class="card">
+            <div class="card-title">RAW（ProRAW / DNG）</div>
+            <p>RAW対応 iPhone で選択可能。12bit〜14bit の豊かな階調を持つ <strong>DNG データと HEIF を同時保存</strong>し、ハイライト耐性を最大化します。</p>
+          </div>
+          <div class="card">
+            <div class="card-title">3枚ブラケット</div>
+            <p>現在のシャッタースピードを基準に <code>-1EV</code>・<code>0EV</code>・<code>+1EV</code> の露出違い3枚を高速連写します。撮影後に見比べてベストショットを選べます。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. 撮影後レビュー & 満月専用仕上げ -->
+      <section id="review">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2>撮影後レビュー & 満月専用仕上げエディター</h2>
+        </div>
+        <p>
+          シャッターを切ると自動的に<strong>「満月レビュー・仕上げ」</strong>画面が開きます（後から左下のサムネイルをタップして開き直すことも可能です）。
+        </p>
+
+        <ol class="styled-list">
+          <li><strong>拡大してピントとブレを確認する：</strong>画像を<strong>ダブルタップ（3.2倍拡大）</strong>または<strong>ピンチ操作（最大8倍）</strong>し、クレーターの縁がくっきり写っているか確認します。ドラッグで月面全体を移動できます。</li>
+          <li><strong>ブラケット撮影時はベスト露出を選ぶ：</strong>3枚ブラケットで撮影した場合は、プレビュー下の <code>-1 EV</code> / <code>0 EV</code> / <code>+1 EV</code> チップを切り替えて、最も白飛びが少なく階調豊かな1枚を選びます。</li>
+          <li><strong>満月専用仕上げ（非破壊編集）：</strong>ワンタッププリセット（<code>オリジナル</code> / <code>満月くっきり</code> / <code>黄金ムーン</code> / <code>蒼銀ムーン</code>）を選ぶか、4つのスライダーで微調整します。</li>
+          <li><strong>写真アプリへ保存：</strong>右上の<strong>「写真に保存」</strong>をタップすると写真アプリに書き出されます（RAW撮影時は DNG ファイルも同時に保存されます）。</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>仕上げスライダー</th>
+                <th>効果と使いどころ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>クレーター鮮明度</strong></td>
+                <td>アンシャープマスク＋輝度シャープネスを組み合わせ、月面の微細なクレーターや光条（レイ）の立体感を引き出します。</td>
+              </tr>
+              <tr>
+                <td><strong>夜空の漆黒度</strong></td>
+                <td>暗部トーンカーブとシャドウを引き締め、街明かりや高感度ノイズで白っぽく浮いた夜空を純粋な漆黒に整えます。</td>
+              </tr>
+              <tr>
+                <td><strong>白飛び抑制</strong></td>
+                <td>明るくなりすぎたハイライト領域の階調をなだらかに復元し、月の縁や明るいクレーターの飛びを抑えます。</td>
+              </tr>
+              <tr>
+                <td><strong>月光トーン（蒼銀↔黄金）</strong></td>
+                <td>左（マイナス）で神秘的でクールな蒼銀色に、右（プラス）で温かみのある中秋の名月らしい黄金色へシフトします。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 08. 満月アルマナック & 方角ガイド -->
+      <section id="almanac">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2>満月アルマナック & 月の方角ガイド</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">オフライン満月アルマナック</div>
+            <p>
+              画面左上の月齢バッジをタップすると開きます。インターネット接続不要の純粋な天文学アルゴリズム（Jean Meeus 準拠）で以下を算出します。
+            </p>
+            <ul class="styled-list" style="margin-top: 10px; margin-bottom: 0;">
+              <li>現在の正確な月相グラフィック・月齢・輝面率（％）</li>
+              <li>次の満月までのカウントダウン（満月圏はベストタイム表示）</li>
+              <li>今後12回分の満月日時・伝統名称（コールドムーン等）・<strong>SUPER（スーパームーン）</strong>判定</li>
+              <li>現在地から見た月の方位・高度・地球からの推定距離（km）</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">月の方角コンパスガイド</div>
+            <p>
+              画面右上の<strong>コンパスアイコン（🧭）</strong>をONにすると、現在位置と端末のジャイロ・磁気センサーを使って、ファインダー上部に<strong>「月ガイド：右へ24° 上へ12°」</strong>のように月の位置へ導くガイドが表示されます。
+            </p>
+            <p style="margin-top: 10px;">
+              建物や雲の隙間から満月を探すときに便利です。位置情報を許可しない場合でも、撮影・露出・ルーペなどの全カメラ機能は100%通常通り動作します。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. 実践撮影テクニック -->
+      <section id="tips">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2>クレーターまで極める5つの実践テクニック</h2>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px;">
+          <div class="card-title">テクニック 1：手持ちでもブレない構え方</div>
+          <p>
+            三脚がないときは、<strong>両肘を脇腹にしっかり密着させる</strong>か、手すり・車の屋根・壁に手の甲を預けて構えます。シャッターモードを <strong>「静止自動」</strong> にし、左上の安定度ゲージが満タンに近づいたタイミングで軽く息を止めると、驚くほどシャープに撮れます。
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px;">
+          <div class="card-title">テクニック 2：冬の夜は「∞ピント」を 0.98 付近で微調整</div>
+          <p>
+            気温が低い冬場や、長時間の望遠使用ではレンズ鏡筒のわずかな収縮により <code>1.000</code> より手前の <code>0.97〜0.99</code> 付近に最もシャープな点（真の無限遠）が来ることがあります。拡大ルーペをONにし、<code>∞ピント</code> スライダーをゆっくり動かして月の輪郭が一番細く鋭くなるポイントを探してください。
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px;">
+          <div class="card-title">テクニック 3：南中時刻（空の高い時間帯）が最もクリア</div>
+          <p>
+            地平線付近の月は大きく見えて幻想的ですが、分厚い大気と揺らぎ（シーイング）を通過するためクレーターの細部は甘くなります。クレーターの解像度を最優先するなら、月の高度が <strong>40°〜60°以上</strong> に上がった時間帯を狙うのが最も鮮明です。
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px;">
+          <div class="card-title">テクニック 4：レンズ表面の指紋・結露を必ず拭く</div>
+          <p>
+            満月のような超高コントラスト被写体では、レンズ表面のわずかな皮脂汚れだけで月の周囲に白いモヤ（フレア）が発生し、コントラストが激減します。撮影前に柔らかいクロスで望遠レンズを軽く拭くだけで劇的にクリアになります。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">テクニック 5：デジタルズームは控えめにして後でトリミング</div>
+          <p>
+            物理望遠レンズの等倍（<code>1x</code>）〜<code>2x〜3x</code> 程度が最も画質劣化が少なく自然です。10倍以上の過度なデジタルズームで撮るよりも、<code>2x〜3x</code> ＋ <strong>HEIF高解像度またはRAW</strong> でシャープに撮ってからトリミングする方がクレーターの質感は綺麗に残ります。
+          </p>
+        </div>
+      </section>
+
+      <!-- 10. FAQ / トラブルシューティング -->
+      <section id="faq">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2>トラブルシューティング / よくある質問</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>満月がまだ白っぽく見えます。どうすればクレーターがはっきり見えますか？</summary>
+            <div class="faq-answer">
+              まず右下の <strong>「月面測光」</strong> ボタンを1回タップしてください。それでも明るい場合は、下部タブで <code>露出</code> を選びスライダーを左（マイナス側）へ動かすか、<code>SS</code> タブでシャッタースピードをより高速側（例：<code>1/2000s</code> 〜 <code>1/4000s</code>）へ調整してください。左上のバッジが緑色の <strong>「満月最適」</strong> になる位置がベストです。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>上部に「望遠」ボタンが表示されません。</summary>
+            <div class="faq-answer">
+              物理望遠レンズを搭載していない iPhone モデル（無印モデル等）では、自動的にメイン広角レンズが使用されるため切替ボタンは非表示になります。ピンチ操作または下部「ズーム」タブで拡大して撮影できます。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>「RAW」フォーマットが選択リストに出てきません。</summary>
+            <div class="faq-answer">
+              RAW（Apple ProRAW / DNG）は RAW 出力対応の iPhone モデル（Pro シリーズ等）でのみ選択可能です。非対応機種では <code>HEIF</code> と <code>3枚ブラケット</code> の2種類が切り替えられます。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>「静止自動」シャッターが反応しない／タイムアウトします。</summary>
+            <div class="faq-answer">
+              静止自動シャッターは望遠撮影の微小ブレを防ぐため、0.45秒以上の連続安定（安定度86%以上）を条件としています。強風や手持ちで揺れが大きい場合は、壁や手すりに肘を固定するか、<code>3秒タイマー</code> モードへ切り替えてお試しください。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>位置情報を許可しないと使えませんか？</summary>
+            <div class="faq-answer">
+              いいえ、位置情報は<strong>「月の方角コンパスガイド」とアルマナック上の月の方位・高度計算のみ</strong>に使用します。許可しない場合でも、カメラ撮影・月面測光・∞ピント・仕上げ保存・月齢カレンダーはすべて制限なく利用できます。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Xcode の iOS シミュレータで起動するとどうなりますか？</summary>
+            <div class="faq-answer">
+              カメラハードウェアが存在しないシミュレータ環境では、自動的に <strong>シミュレータ用満月プレビューモード</strong> が起動します。露出・SS・ISO による白飛びの変化、∞ピントによるボケ具合、色温度、ズーム、3枚ブラケット撮影、撮影後仕上げ画面まで実機さながらに一通り動作確認できます。
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 11. Xcode 実機ビルド & 権限設定 -->
+      <section id="install">
+        <div class="section-header">
+          <span class="section-num">11</span>
+          <h2>Xcode での iPhone 実機ビルド & 権限設定</h2>
+        </div>
+
+        <h3>実機インストール手順</h3>
+        <ol class="styled-list">
+          <li>Mac の Xcode でプロジェクトファイル <code>OnlyFullMoon.xcodeproj</code> を開きます。</li>
+          <li>左ナビゲーターで <strong>OnlyFullMoon</strong> プロジェクトを選択し、ターゲット <code>OnlyFullMoon</code> の <strong>Signing &amp; Capabilities</strong> タブを開きます。</li>
+          <li><strong>Team</strong> にご自身の Apple ID（Personal Team または Apple Developer Program）を設定します。必要に応じて <strong>Bundle Identifier</strong>（初期値 <code>com.onlyfullmoon.app</code>）を固有の文字列へ変更します。</li>
+          <li>USBケーブルまたはワイヤレス接続で iPhone（iOS 17.0 以降）を選択し、<strong>Run（<code>⌘R</code>）</strong> を押してインストールします。</li>
+          <li>初回起動時に「信頼されていないデベロッパ」と表示された場合は、iPhone の <strong>設定 &gt; 一般 &gt; VPNとデバイス管理</strong> からデベロッパアプリを信頼してください。</li>
+        </ol>
+
+        <h3>アプリが使用する権限一覧</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>権限</th>
+                <th>必須 / 任意</th>
+                <th>用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>カメラ</strong> (<code>NSCameraUsageDescription</code>)</td>
+                <td>必須</td>
+                <td>物理望遠レンズの選択、マニュアル露出・∞ピント・色温度制御、満月撮影に使用します。</td>
+              </tr>
+              <tr>
+                <td><strong>写真（追加のみ）</strong> (<code>NSPhotoLibraryAddUsageDescription</code>)</td>
+                <td>保存時必須</td>
+                <td>撮影した満月写真および RAW（DNG）データを写真アプリへ保存するためのみに使用します（既存の写真は読み取りません）。</td>
+              </tr>
+              <tr>
+                <td><strong>位置情報（使用中のみ）</strong> (<code>NSLocationWhenInUseUsageDescription</code>)</td>
+                <td>任意</td>
+                <td>月の方角コンパスガイドをONにした際、現在地から見た月の方位角・高度を計算するためのみに使用します。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <div>OnlyFullMoon Official User Manual • Version 1.0.0</div>
+        <div>Built for iPhone (iOS 17.0+) — Swift / SwiftUI / AVFoundation / CoreImage</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 1. 目次のスクロール連動ハイライト
+    (function setupTocSpy() {
+      const links = Array.from(document.querySelectorAll(".toc a"));
+      const sections = links
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === id));
+            }
+          });
+        },
+        { rootMargin: "-18% 0px -70% 0px", threshold: 0.01 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    })();
+
+    // 2. 画面構成図（SVGホットスポット）と解説リストの双方向連動
+    (function setupHotspots() {
+      const items = document.querySelectorAll(".hotspot-item");
+      const zones = document.querySelectorAll(".svg-zone");
+
+      function activateZone(zoneId) {
+        items.forEach((item) => {
+          item.classList.toggle("active", item.dataset.zone === zoneId);
+        });
+        zones.forEach((z) => {
+          const isTarget = z.id === "svg-zone-" + zoneId;
+          z.style.opacity = isTarget ? "1" : "0.42";
+          z.style.transition = "opacity 0.2s ease";
+        });
+      }
+
+      items.forEach((item) => {
+        item.addEventListener("click", () => activateZone(item.dataset.zone));
+      });
+      zones.forEach((z) => {
+        z.addEventListener("click", () => {
+          const id = z.id.replace("svg-zone-", "");
+          activateZone(id);
+          const targetItem = document.querySelector('.hotspot-item[data-zone="' + id + '"]');
+          if (targetItem) {
+            targetItem.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      });
+
+      // 初期状態は全体が見えるようにフル表示
+      zones.forEach((z) => (z.style.opacity = "1"));
+    })();
+
+    // 3. シーン別・おすすめ設定アドバイザー
+    (function setupAdvisor() {
+      const skyEl = document.getElementById("adv-sky");
+      const mountEl = document.getElementById("adv-mount");
+      const goalEl = document.getElementById("adv-goal");
+      const outEl = document.getElementById("advisor-output");
+
+      function updateAdvice() {
+        const sky = skyEl.value;
+        const mount = mountEl.value;
+        const goal = goalEl.value;
+
+        const presetMap = {
+          clear: { name: "満月くっきり", note: "ISO 50・1/1500s を基準に「月面測光」で白飛びを微調整しましょう。" },
+          haze: { name: "薄雲ごし", note: "雲の流れで明るさが変わるため「月面測光」を長押しして連続追従にすると快適です。" },
+          horizon: { name: "月の出", note: "大気の揺らぎが大きいため、ズームは 2x〜3x に抑え、黄金色 (5600K) で雰囲気を活かしましょう。" },
+          eclipse: { name: "皆既・赤月", note: "シャッター速度が 1/15s 前後と遅くなります。ISO 800 付近を基準にブレ対策を最優先にしてください。" }
+        };
+
+        const shutterMap = {
+          handheld: sky === "eclipse" ? "静止自動（壁や手すりに固定推奨）" : "静止自動（AUTO）",
+          resting: "3秒タイマー または 静止自動",
+          tripod: sky === "eclipse" ? "5秒タイマー（完全無振動）" : "3秒タイマー"
+        };
+
+        const formatMap = {
+          easy: "3枚ブラケット（-1 / 0 / +1 EV）",
+          quality: "RAW（ProRAW / DNG + HEIF）",
+          quick: "HEIF（標準）"
+        };
+
+        const finishTip =
+          goal === "quality"
+            ? "撮影後はオリジナルのまま RAW を保存するか、レビュー画面でクレーター鮮明度 40〜55%・夜空の漆黒度 45% 程度に整えるのがおすすめです。"
+            : goal === "easy"
+            ? "3枚ブラケットで撮った3枚をダブルタップ拡大で見比べ、白飛びゼロの1枚を選んで「満月くっきり」仕上げを適用しましょう。"
+            : "レビュー画面で「満月くっきり」または「黄金ムーン」をワンタップ適用してすぐ写真アプリに保存できます。";
+
+        const preset = presetMap[sky];
+        outEl.innerHTML = `
+          <div class="advisor-tags">
+            <span class="advisor-tag">プリセット：${preset.name}</span>
+            <span class="advisor-tag">シャッター：${shutterMap[mount]}</span>
+            <span class="advisor-tag">形式：${formatMap[goal]}</span>
+            <span class="advisor-tag">ピント：∞固定＋拡大ルーペ確認</span>
+          </div>
+          <p style="margin-bottom:6px; color:#e5ebf5;"><strong>撮影アドバイス：</strong>${preset.note}</p>
+          <p style="margin-bottom:0; font-size:13px;"><strong>仕上げアドバイス：</strong>${finishTip}</p>
+        `;
+      }
+
+      [skyEl, mountEl, goalEl].forEach((el) => el.addEventListener("change", updateAdvice));
+      updateAdvice();
+    })();
+  </script>
+</body>
+</html>
